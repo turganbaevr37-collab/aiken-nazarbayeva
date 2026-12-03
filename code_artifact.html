@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио | Преподаватель информатики, Python-ментор & Разработчик</title>
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Подключение Three.js для интерактивной 3D-визуализации -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Подключение шрифта Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        surface: '#FAFAFA',
+                        ink: '#111827',
+                        muted: '#6B7280',
+                        accent: '#2563EB',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-ink font-sans antialiased selection:bg-blue-100 selection:text-blue-900">
+
+    <!-- Навигационная панель -->
+    <header class="sticky top-0 z-40 w-full bg-white/85 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5 group">
+                <span class="w-8 h-8 rounded-lg bg-gray-900 text-white flex items-center justify-center font-mono text-sm font-semibold group-hover:bg-blue-600 transition-colors">
+                    &lt;/&gt;
+                </span>
+                <span class="font-semibold tracking-tight text-gray-900">EduDev.kz</span>
+            </a>
+
+            <!-- Десктопное меню -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+                <a href="#expertise" class="hover:text-gray-900 transition-colors">Направления</a>
+                <a href="#projects" class="hover:text-gray-900 transition-colors">Проекты</a>
+                <a href="#sandbox" class="hover:text-gray-900 transition-colors">Интерактив</a>
+                <a href="#contact" class="hover:text-gray-900 transition-colors">Контакты</a>
+            </nav>
+
+            <!-- Кнопка действия -->
+            <div class="hidden md:flex items-center gap-3">
+                <a href="#contact" class="px-4 py-2 text-sm font-medium text-white bg-gray-900 rounded-xl hover:bg-blue-600 transition-colors">
+                    Связаться
+                </a>
+            </div>
+
+            <!-- Мобильное меню (кнопка) -->
+            <button id="mobile-menu-btn" aria-label="Открыть меню" class="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Выпадающее мобильное меню -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-100 px-4 pt-2 pb-4 space-y-2">
+            <a href="#expertise" class="block px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Направления</a>
+            <a href="#projects" class="block px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Проекты</a>
+            <a href="#sandbox" class="block px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Интерактив</a>
+            <a href="#contact" class="block px-3 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50">Контакты</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Hero Секция -->
+        <section class="pt-16 pb-20 sm:pt-24 sm:pb-28 border-b border-gray-100">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gray-50 border border-gray-200 text-xs font-medium text-gray-600 mb-6">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        Образование • Олимпиадный Python • Web &amp; 3D
+                    </div>
+                    
+                    <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-gray-900 leading-[1.15] mb-6">
+                        Преподаватель информатики, Python-ментор и разработчик интерактивных систем
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-gray-600 leading-relaxed mb-8">
+                        Объединяю фундаментальную алгоритмику для олимпиад «Дарын», образовательную робототехнику, 3D-моделирование и современные веб-технологии (Three.js, WebAR, компьютерное зрение), превращая сложные концепции в наглядные цифровые продукты.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+                        <a href="#projects" class="px-6 py-3 rounded-xl bg-gray-900 text-white text-sm font-medium hover:bg-blue-600 transition-colors shadow-sm">
+                            Смотреть проекты
+                        </a>
+                        <a href="#sandbox" class="px-6 py-3 rounded-xl bg-white text-gray-800 border border-gray-200 text-sm font-medium hover:border-gray-300 hover:bg-gray-50 transition-colors">
+                            Интерактивная лаборатория
+                        </a>
+                        <a href="#expertise" class="px-4 py-3 text-sm font-medium text-gray-500 hover:text-gray-900 transition-colors">
+                            Направления работы →
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Ключевые метрики / Фокус -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 mt-16 pt-10 border-t border-gray-100">
+                    <div>
+                        <div class="text-2xl sm:text-3xl font-bold text-gray-900">Python</div>
+                        <div class="text-xs sm:text-sm text-gray-500 mt-1">Алгоритмы и олимпиады «Дарын»</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl sm:text-3xl font-bold text-gray-900">Robotics</div>
+                        <div class="text-xs sm:text-sm text-gray-500 mt-1">LEGO SPIKE Prime &amp; Arduino</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl sm:text-3xl font-bold text-gray-900">3D &amp; CAD</div>
+                        <div class="text-xs sm:text-sm text-gray-500 mt-1">Tinkercad &amp; Fusion 360</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl sm:text-3xl font-bold text-gray-900">WebAR / 3D</div>
+                        <div class="text-xs sm:text-sm text-gray-500 mt-1">Three.js &amp; интерактивный Web</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Направления и Экспертиза -->
+        <section id="expertise" class="py-20 sm:py-24 bg-surface border-b border-gray-100">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-12">
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900">Направления и экспертиза</h2>
+                    <p class="text-sm sm:text-base text-gray-600 mt-3">
+                        Системный подход на стыке педагогики, инженерного проектирования и программной разработки.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Карточка 1 -->
+                    <div class="bg-white p-6 sm:p-7 rounded-2xl border border-gray-200/80 hover:border-gray-300 transition-all">
+                        <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Информатика и Python</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed mb-4">
+                            Обучение современному программированию: от базового синтаксиса и структур данных до чистого кода и проектирования прикладных модулей.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-md bg-gray-50 text-gray-600 text-xs font-mono">Python 3</span>
+                            <span class="px-2.5 py-1 rounded-md bg-gray-50 text-gray-600 text-xs font-mono">Pygame</span>
+                            <span class="px-2.5 py-1 rounded-md bg-gray-50 text-gray-600 text-xs font-mono">ООП</span>
+                        </div>
+                    </div>
+
+                    <!-- Карточка 2 -->
+                    <div class="bg-white p-6 sm:p-7 rounded-2xl border border-gray-200/80 hover:border-gray-300 transition-all">
+                        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Подготовка к олимпиадам «Дарын»</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed mb-4">
+                            Разбор олимпиадных задач: динамическое программирование, теория графов, бинарный поиск, комбинаторика и оценка асимптотической сложности.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-md bg-gray-50 text-gray-600 text-xs font-mono">Алгоритмы</span>
+                            <span class="px-2.5 py-1 rounded-md bg-gray-50 text-gray-600 text-xs font-mono">Графы</span>
+                            <span class="px-2.5 py-1 rounded-md bg-gray-50 text-gray-600 text-xs font-mono">ДП</span>
+                        </div>
+                    </div>
+
+                    <!-- Карточка 3 -->
+                    <div class="bg-white p-6 sm:p-7 rounded-2xl border border-gray-200/80 hover:border-gray-300 transition-all">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">Робототехника и микроконтроллеры</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed mb-4">
+                            Проектирование автономных роботов и умных устройств, работа с датчиками, ПИД-регуляторами и кинематикой на базе LEGO SPIKE Prime и Arduino.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-md bg-gray-50 text-gray-600 text-xs font-mono">SPIKE Prime</span>
+                            <span class="px-2.5 py-1 rounded-md bg-gray-50 text-gray-600 text-xs font-mono">Arduino</span>
+                            <span class="px-2.5 py-1 rounded-md bg-gray-50 text-gray-600 text-xs font-mono">C++ / MicroPython</span>
+                        </div>
+                    </div>
+
+                    <!-- Карточка 4 -->
+                    <div class="bg-white p-6 sm:p-7 rounded-2xl border border-gray-200/80 hover:border-gray-300 transition-all">
+                        <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center mb-5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">3D-моделирование и CAD</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed mb-4">
+                            Создание параметрических деталей, инженерных сборок и моделей для 3D-печати и веб-визуализации в Tinkercad и Autodesk Fusion 360.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-md bg-gray-50 text-gray-600 text-xs font-mono">Fusion 360</span>
+                            <span class="px-2.5 py-1 rounded-md bg-gray-50 text-gray-600 text-xs font-mono">Tinkercad</span>
+                            <span class="px-2.5 py-1 rounded-md bg-gray-50 text-gray-600 text-xs font-mono">3D-печать</span>
+                        </div>
+                    </div>
+
+                    <!-- Карточка 5 -->
+                    <div class="bg-white p-6 sm:p-7 rounded-2xl border border-gray-200/80 hover:border-gray-300 transition-all md:col-span-2 lg:col-span-2">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-5">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">WebAR, 3D-визуализация (Three.js) и ИИ-интеграции</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed mb-4">
+                            Разработка интерактивных браузерных сцен, симуляций физических и геометрических моделей, систем распознавания жестов (OpenCV / Teachable Machine) и современных образовательных веб-платформ.
+                        </p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-md bg-gray-50 text-gray-600 text-xs font-mono">Three.js</span>
+                            <span class="px-2.5 py-1 rounded-md bg-gray-50 text-gray-600 text-xs font-mono">WebAR</span>
+                            <span class="px-2.5 py-1 rounded-md bg-gray-50 text-gray-600 text-xs font-mono">OpenCV</span>
+                            <span class="px-2.5 py-1 rounded-md bg-gray-50 text-gray-600 text-xs font-mono">Teachable Machine</span>
+                            <span class="px-2.5 py-1 rounded-md bg-gray-50 text-gray-600 text-xs font-mono">JavaScript / Web</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Интерактивная витрина проектов -->
+        <section id="projects" class="py-20 sm:py-24 border-b border-gray-100">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900">Избранные проекты</h2>
+                        <p class="text-sm sm:text-base text-gray-600 mt-2">
+                            Практические разработки для образования, социальных инициатив и визуализации.
+                        </p>
+                    </div>
+
+                    <!-- Вкладки фильтрации -->
+                    <div id="filter-tabs" class="flex flex-wrap gap-2">
+                        <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-gray-900 text-white transition-colors">
+                            Все проекты
+                        </button>
+                        <button data-filter="web-ai" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-gray-100 text-gray-600 hover:bg-gray-200 transition-colors">
+                            Web &amp; AI
+                        </button>
+                        <button data-filter="3d-ar" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-gray-100 text-gray-600 hover:bg-gray-200 transition-colors">
+                            3D &amp; WebAR
+                        </button>
+                        <button data-filter="python-cv" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-gray-100 text-gray-600 hover:bg-gray-200 transition-colors">
+                            Python &amp; CV
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Сетка проектов (рендерится через JS для удобства модальных окон) -->
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Карточки вставляются скриптом -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Интерактивная лаборатория (Three.js 3D-сцена + Мини-задача по Python) -->
+        <section id="sandbox" class="py-20 sm:py-24 bg-surface border-b border-gray-100">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl mb-12">
+                    <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900">Интерактивная лаборатория</h2>
+                    <p class="text-sm sm:text-base text-gray-600 mt-2">
+                        Живой пример 3D-рендеринга в браузере на Three.js и разминка по алгоритмам на Python.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                    <!-- Левый блок: Интерактивный 3D-холст Three.js -->
+                    <div class="lg:col-span-7 bg-white rounded-2xl border border-gray-200/80 p-5 sm:p-6 flex flex-col justify-between">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <div>
+                                <span class="text-xs font-mono uppercase tracking-wider text-blue-600 font-semibold">Three.js WebGL</span>
+                                <h3 class="text-base sm:text-lg font-semibold text-gray-900">Интерактивная геометрия</h3>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <button data-shape="icosahedron" class="shape-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-gray-900 text-white transition-colors">Икосаэдр</button>
+                                <button data-shape="torus" class="shape-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-gray-100 text-gray-600 hover:bg-gray-200 transition-colors">Тор-узел</button>
+                                <button data-shape="octahedron" class="shape-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-gray-100 text-gray-600 hover:bg-gray-200 transition-colors">Октаэдр</button>
+                            </div>
+                        </div>
+
+                        <!-- Контейнер для Canvas -->
+                        <div id="three-container" class="relative w-full h-64 sm:h-80 rounded-xl bg-gray-50 border border-gray-100 overflow-hidden cursor-grab active:cursor-grabbing">
+                            <div class="absolute bottom-3 left-3 z-10 px-2.5 py-1 rounded-md bg-white/90 backdrop-blur text-[11px] text-gray-500 border border-gray-200/60 pointer-events-none">
+                                Потяните мышью или пальцем для вращения
+                            </div>
+                        </div>
+
+                        <div class="mt-4 flex items-center justify-between text-xs text-gray-500">
+                            <span>Каркасная + полигональная сетка в реальном времени</span>
+                            <button id="toggle-wireframe" class="text-blue-600 hover:text-blue-700 font-medium">
+                                Переключить каркас
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Правый блок: Мини-задача «Дарын / Python» -->
+                    <div class="lg:col-span-5 bg-white rounded-2xl border border-gray-200/80 p-5 sm:p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-xs font-mono uppercase tracking-wider text-amber-600 font-semibold">Python Challenge</span>
+                                <span id="challenge-counter" class="text-xs font-mono text-gray-400">Задача 1 / 3</span>
+                            </div>
+                            <h3 class="text-base sm:text-lg font-semibold text-gray-900 mb-3">Олимпиадная разминка</h3>
+                            <p id="challenge-question" class="text-sm text-gray-600 mb-3">
+                                Что выведет следующий фрагмент кода на Python?
+                            </p>
+
+                            <!-- Блок кода -->
+                            <pre class="bg-gray-900 text-gray-100 p-4 rounded-xl text-xs sm:text-sm font-mono overflow-x-auto leading-relaxed mb-4"><code id="challenge-code">nums = [2, 4, 6, 8]
+res = [x // 2 for x in nums if x % 4 == 0]
+print(sum(res))</code></pre>
+
+                            <!-- Варианты ответа -->
+                            <div id="challenge-options" class="grid grid-cols-2 gap-2.5 mb-4">
+                                <!-- Кнопки вариантов генерируются JS -->
+                            </div>
+
+                            <!-- Пояснение после ответа -->
+                            <div id="challenge-feedback" class="hidden p-3 rounded-xl text-xs leading-relaxed mb-4"></div>
+                        </div>
+
+                        <div class="pt-3 border-t border-gray-100 flex items-center justify-between">
+                            <span class="text-xs text-gray-500">Подготовка к олимпиадам</span>
+                            <button id="next-challenge-btn" class="px-3.5 py-1.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-medium transition-colors">
+                                Следующая задача →
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Контакты и Ссылки -->
+        <section id="contact" class="py-20 sm:py-24">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    <!-- Левая колонка: Ссылки и описание -->
+                    <div class="lg:col-span-5">
+                        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-gray-900 mb-4">
+                            Открыт к сотрудничеству и проектам
+                        </h2>
+                        <p class="text-sm sm:text-base text-gray-600 leading-relaxed mb-8">
+                            Свяжитесь со мной по вопросам подготовки учеников к олимпиадам «Дарын», проведения мастер-классов по робототехнике и 3D-моделированию, а также разработки интерактивных веб-приложений.
+                        </p>
+
+                        <div class="space-y-3">
+                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-xl border border-gray-200 hover:border-gray-300 hover:bg-gray-50 transition-all group">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-lg bg-gray-900 text-white flex items-center justify-center">
+                                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-semibold text-gray-900">GitHub</div>
+                                        <div class="text-xs text-gray-500">Исходный код, алгоритмы и репозитории</div>
+                                    </div>
+                                </div>
+                                <span class="text-gray-400 group-hover:text-gray-900 transition-colors">↗</span>
+                            </a>
+
+                            <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-xl border border-gray-200 hover:border-gray-300 hover:bg-gray-50 transition-all group">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-9 h-9 rounded-lg bg-gray-100 text-gray-900 flex items-center justify-center font-bold">
+                                        ▲
+                                    </div>
+                                    <div>
+                                        <div class="text-sm font-semibold text-gray-900">Vercel Проекты</div>
+                                        <div class="text-xs text-gray-500">Веб-приложения, WebAR и 3D-демо</div>
+                                    </div>
+                                </div>
+                                <span class="text-gray-400 group-hover:text-gray-900 transition-colors">↗</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Правая колонка: Форма обратной связи -->
+                    <div class="lg:col-span-7">
+                        <form id="contact-form" class="bg-surface p-6 sm:p-8 rounded-2xl border border-gray-200/80 space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="name" class="block text-xs font-medium text-gray-700 mb-1.5">Ваше имя</label>
+                                    <input type="text" id="name" required placeholder="Айдар Касымов" class="w-full px-4 py-2.5 rounded-xl bg-white border border-gray-200 text-sm text-gray-900 focus:outline-none focus:border-blue-600 transition-colors">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-xs font-medium text-gray-700 mb-1.5">Email или Telegram</label>
+                                    <input type="text" id="email" required placeholder="@username или mail@example.com" class="w-full px-4 py-2.5 rounded-xl bg-white border border-gray-200 text-sm text-gray-900 focus:outline-none focus:border-blue-600 transition-colors">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="topic" class="block text-xs font-medium text-gray-700 mb-1.5">Тема обращения</label>
+                                <select id="topic" class="w-full px-4 py-2.5 rounded-xl bg-white border border-gray-200 text-sm text-gray-900 focus:outline-none focus:border-blue-600 transition-colors">
+                                    <option value="olympiad">Подготовка к олимпиадам «Дарын» (Python)</option>
+                                    <option value="robotics">Робототехника / 3D-моделирование</option>
+                                    <option value="webdev">Разработка веб-сайта / 3D-визуализации</option>
+                                    <option value="other">Другое сотрудничество</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-xs font-medium text-gray-700 mb-1.5">Сообщение</label>
+                                <textarea id="message" rows="4" required placeholder="Расскажите кратко о вашей задаче или вопросе..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-gray-200 text-sm text-gray-900 focus:outline-none focus:border-blue-600 transition-colors resize-none"></textarea>
+                            </div>
+
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                                <button type="submit" class="px-6 py-3 rounded-xl bg-gray-900 text-white text-sm font-medium hover:bg-blue-600 transition-colors">
+                                    Отправить сообщение
+                                </button>
+                                <span id="form-status" class="text-xs font-medium text-emerald-600 hidden">
+                                    ✓ Сообщение успешно отправлено!
+                                </span>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="bg-white border-t border-gray-100 py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+            <div>© 2026 EduDev.kz — Преподавание информатики, робототехника и веб-разработка.</div>
+            <div class="flex items-center gap-6">
+                <a href="#expertise" class="hover:text-gray-900 transition-colors">Направления</a>
+                <a href="#projects" class="hover:text-gray-900 transition-colors">Проекты</a>
+                <a href="#sandbox" class="hover:text-gray-900 transition-colors">Лаборатория</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно для деталей проекта -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-gray-900/40 backdrop-blur-xs">
+        <div class="bg-white rounded-2xl max-w-xl w-full border border-gray-200 shadow-xl overflow-hidden animate-fadeIn">
+            <div class="p-6 sm:p-8">
+                <div class="flex items-start justify-between gap-4 mb-4">
+                    <div>
+                        <span id="modal-category" class="inline-block px-2.5 py-1 rounded-md bg-blue-50 text-blue-600 text-xs font-medium mb-2"></span>
+                        <h3 id="modal-title" class="text-xl sm:text-2xl font-bold text-gray-900"></h3>
+                    </div>
+                    <button id="close-modal-btn" aria-label="Закрыть окно" class="p-2 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <p id="modal-description" class="text-sm sm:text-base text-gray-600 leading-relaxed mb-6"></p>
+
+                <div class="mb-6">
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2.5">Ключевые особенности и реализация</h4>
+                    <ul id="modal-features" class="space-y-2 text-sm text-gray-700"></ul>
+                </div>
+
+                <div class="mb-6">
+                    <h4 class="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Технологический стек</h4>
+                    <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <div class="pt-4 border-t border-gray-100 flex justify-end gap-3">
+                    <button id="modal-close-footer" class="px-4 py-2 rounded-xl bg-gray-100 text-gray-700 text-sm font-medium hover:bg-gray-200 transition-colors">
+                        Закрыть
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Логика приложения -->
+    <script>
+        // --- 1. Данные проектов и фильтрация ---
+        const projectsData = [
+            {
+                id: 'volunai',
+                title: 'VolunAI — Умная волонтёрская платформа',
+                category: 'web-ai',
+                categoryLabel: 'Web & AI Платформа',
+                shortDesc: 'Интеллектуальная система подбора волонтёрских инициатив и координации социальных проектов с ИИ-рекомендациями.',
+                fullDesc: 'Веб-платформа, объединяющая организаторов социальных мероприятий и волонтёров. Алгоритм анализирует навыки, геолокацию и интересы участников для точного распределения задач и ведения цифрового портфолио добрых дел.',
+                features: [
+                    'Умный матчинг задач и компетенций волонтёров',
+                    'Личный кабинет с трекингом часов и верификацией участия',
+                    'Адаптивный интерфейс с мгновенным поиском и фильтрацией'
+                ],
+                tags: ['Next.js / React', 'Tailwind CSS', 'AI Matching', 'Vercel']
+            },
+            {
+                id: 'webar-models',
+                title: 'Интерактивные 3D и WebAR образовательные модели',
+                category: '3d-ar',
+                categoryLabel: '3D & WebAR',
+                shortDesc: 'Браузерные 3D-демонстрации геометрических тел, молекулярных структур и узлов роботов с поддержкой дополненной реальности.',
+                fullDesc: 'Набор интерактивных учебных пособий, позволяющий ученикам вращать, масштабировать и разбирать на компоненты сложные 3D-модели прямо в браузере смартфона или ПК без установки сторонних программ.',
+                features: [
+                    'Экспорт инженерных моделей из Fusion 360 в оптимизированный Web-формат',
+                    'Интерактивные сечения и подсветка элементов конструкции',
+                    'Поддержка просмотра в дополненной реальности (WebAR)'
+                ],
+                tags: ['Three.js', 'WebAR', 'Fusion 360', 'GLTF']
+            },
+            {
+                id: 'cv-gestures',
+                title: 'Компьютерное зрение и управление жестами',
+                category: 'python-cv',
+                categoryLabel: 'Python & Computer Vision',
+                shortDesc: 'Система бесконтактного управления интерфейсами и роботами с помощью веб-камеры, OpenCV и Teachable Machine.',
+                fullDesc: 'Образовательный и прикладной проект по машинному обучению. Распознаёт жесты рук и положение объектов в реальном времени, преобразуя видеопоток в команды для презентаций или микроконтроллеров.',
+                features: [
+                    'Распознавание ключевых точек кисти в реальном времени',
+                    'Интеграция моделей Google Teachable Machine с Python-скриптами',
+                    'Низкая задержка отклика на стандартных веб-камерах'
+                ],
+                tags: ['Python', 'OpenCV', 'MediaPipe', 'Teachable Machine']
+            },
+            {
+                id: 'games-pygame',
+                title: 'Браузерные 3D-игры и прототипы на Pygame',
+                category: 'python-cv',
+                categoryLabel: 'GameDev & Симуляции',
+                shortDesc: 'Серия игровых алгоритмических прототипов: от 2D-аркад на Python Pygame до браузерных 3D-головоломок.',
+                fullDesc: 'Практические проекты, используемые на занятиях для наглядного изучения векторов, физики столкновений, конечных автоматов и оптимизации игрового цикла.',
+                features: [
+                    'Чистая архитектура игрового цикла и обработка коллизий',
+                    'Процедурная генерация уровней и поиск пути (A*, BFS)',
+                    'Кроссплатформенный запуск в браузере и на десктопе'
+                ],
+                tags: ['Python', 'Pygame', 'Three.js', 'Алгоритмы']
+            }
+        ];
+
+        const projectsGrid = document.getElementById('projects-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        function renderProjects(filter = 'all') {
+            projectsGrid.innerHTML = '';
+            const filtered = filter === 'all' 
+                ? projectsData 
+                : projectsData.filter(p => p.category === filter);
+
+            filtered.forEach(project => {
+                const card = document.createElement('article');
+                card.className = 'bg-white p-6 sm:p-7 rounded-2xl border border-gray-200/80 hover:border-gray-300 transition-all flex flex-col justify-between group';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-medium text-blue-600 bg-blue-50 px-2.5 py-1 rounded-md">
+                                ${project.categoryLabel}
+                            </span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-semibold text-gray-900 mb-2.5 group-hover:text-blue-600 transition-colors">
+                            ${project.title}
+                        </h3>
+                        <p class="text-sm text-gray-600 leading-relaxed mb-5">
+                            ${project.shortDesc}
+                        </p>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            ${project.tags.map(tag => `<span class="px-2.5 py-1 rounded-md bg-gray-50 text-gray-600 text-xs font-mono">${tag}</span>`).join('')}
+                        </div>
+                        <button data-project-id="${project.id}" class="open-modal-btn inline-flex items-center gap-1.5 text-sm font-medium text-gray-900 hover:text-blue-600 transition-colors">
+                            Подробнее о проекте
+                            <span>→</span>
+                        </button>
+                    </div>
+                `;
+                projectsGrid.appendChild(card);
+            });
+
+            // Навешиваем обработчики на кнопки модального окна
+            document.querySelectorAll('.open-modal-btn').forEach(btn => {
+                btn.addEventListener('click', () => openProjectModal(btn.dataset.projectId));
+            });
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-gray-900', 'text-white');
+                    b.classList.add('bg-gray-100', 'text-gray-600');
+                });
+                btn.classList.remove('bg-gray-100', 'text-gray-600');
+                btn.classList.add('bg-gray-900', 'text-white');
+                renderProjects(btn.dataset.filter);
+            });
+        });
+
+        // --- 2. Модальное окно проекта ---
+        const modal = document.getElementById('project-modal');
+        const closeModalBtns = [document.getElementById('close-modal-btn'), document.getElementById('modal-close-footer')];
+
+        function openProjectModal(projectId) {
+            const project = projectsData.find(p => p.id === projectId);
+            if (!project) return;
+
+            document.getElementById('modal-category').textContent = project.categoryLabel;
+            document.getElementById('modal-title').textContent = project.title;
+            document.getElementById('modal-description').textContent = project.fullDesc;
+            
+            const featuresList = document.getElementById('modal-features');
+            featuresList.innerHTML = project.features.map(f => `
+                <li class="flex items-start gap-2">
+                    <span class="text-blue-600 font-bold">•</span>
+                    <span>${f}</span>
+                </li>
+            `).join('');
+
+            const tagsContainer = document.getElementById('modal-tags');
+            tagsContainer.innerHTML = project.tags.map(t => `
+                <span class="px-3 py-1 rounded-lg bg-gray-100 text-gray-700 text-xs font-mono">${t}</span>
+            `).join('');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        closeModalBtns.forEach(btn => btn.addEventListener('click', closeProjectModal));
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeProjectModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeProjectModal();
+            }
+        });
+
+        // --- 3. Интерактивная задача по Python (Олимпиадная разминка) ---
+        const challenges = [
+            {
+                code: `nums = [2, 4, 6, 8]\nres = [x // 2 for x in nums if x % 4 == 0]\nprint(sum(res))`,
+                options: ['6', '10', '12', '4'],
+                correct: '6',
+                explanation: 'Условию x % 4 == 0 удовлетворяют числа 4 и 8. После целочисленного деления на 2 получаем [2, 4]. Их сумма равна 6.'
+            },
+            {
+                code: `def f(n):\n    if n <= 1: return 1\n    return f(n - 1) + f(n - 2)\nprint(f(4))`,
+                options: ['3', '5', '8', '4'],
+                correct: '5',
+                explanation: 'Рекурсивная функция вычисляет числа Фибоначчи: f(0)=1, f(1)=1, f(2)=2, f(3)=3, f(4)=5.'
+            },
+            {
+                code: `s = "daryn2026"\ndigits = [int(c) for c in s if c.isdigit()]\nprint(max(digits) - min(digits))`,
+                options: ['4', '6', '2', '8'],
+                correct: '6',
+                explanation: 'Из строки извлекаются цифры [2, 0, 2, 6]. Разница между максимумом (6) и минимумом (0) равна 6.'
+            }
+        ];
+
+        let currentChallengeIdx = 0;
+
+        function renderChallenge() {
+            const item = challenges[currentChallengeIdx];
+            document.getElementById('challenge-counter').textContent = `Задача ${currentChallengeIdx + 1} / ${challenges.length}`;
+            document.getElementById('challenge-code').textContent = item.code;
+            
+            const feedback = document.getElementById('challenge-feedback');
+            feedback.classList.add('hidden');
+            feedback.textContent = '';
+
+            const optionsContainer = document.getElementById('challenge-options');
+            optionsContainer.innerHTML = '';
+
+            item.options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = 'py-2.5 px-4 rounded-xl border border-gray-200 text-sm font-mono font-medium text-gray-800 hover:border-gray-400 hover:bg-gray-50 transition-all';
+                btn.textContent = opt;
+                btn.addEventListener('click', () => checkChallengeAnswer(btn, opt, item));
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function checkChallengeAnswer(selectedBtn, selectedOpt, item) {
+            const allBtns = document.querySelectorAll('#challenge-options button');
+            allBtns.forEach(b => b.disabled = true);
+
+            const feedback = document.getElementById('challenge-feedback');
+            feedback.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'bg-red-50', 'text-red-800');
+
+            if (selectedOpt === item.correct) {
+                selectedBtn.classList.add('bg-emerald-600', 'text-white', 'border-emerald-600');
+                feedback.classList.add('bg-emerald-50', 'text-emerald-800');
+                feedback.textContent = '✓ Верно! ' + item.explanation;
+            } else {
+                selectedBtn.classList.add('bg-red-500', 'text-white', 'border-red-500');
+                allBtns.forEach(b => {
+                    if (b.textContent === item.correct) {
+                        b.classList.add('border-emerald-500', 'text-emerald-700', 'bg-emerald-50');
+                    }
+                });
+                feedback.classList.add('bg-red-50', 'text-red-800');
+                feedback.textContent = '✕ Не совсем так. ' + item.explanation;
+            }
+        }
+
+        document.getElementById('next-challenge-btn').addEventListener('click', () => {
+            currentChallengeIdx = (currentChallengeIdx + 1) % challenges.length;
+            renderChallenge();
+        });
+
+        // --- 4. Интерактивный 3D-холст на Three.js ---
+        let scene, camera, renderer, mesh, wireframeMesh;
+        let isWireframeOnly = false;
+        let isDragging = false;
+        let previousMousePosition = { x: 0, y: 0 };
+
+        function initThreeJS() {
+            const container = document.getElementById('three-container');
+            if (!container || typeof THREE === 'undefined') return;
+
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0xf9fafb);
+
+            camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+            camera.position.z = 4.2;
+
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(width, height);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            container.appendChild(renderer.domElement);
+
+            // Освещение
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+            scene.add(ambientLight);
+
+            const dirLight = new THREE.DirectionalLight(0x2563eb, 0.9);
+            dirLight.position.set(5, 5, 5);
+            scene.add(dirLight);
+
+            const backLight = new THREE.DirectionalLight(0x93c5fd, 0.5);
+            backLight.position.set(-5, -3, -5);
+            scene.add(backLight);
+
+            createShape('icosahedron');
+
+            // Управление мышью и касаниями
+            const domElem = renderer.domElement;
+
+            domElem.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                previousMousePosition = { x: e.clientX, y: e.clientY };
+            });
+
+            window.addEventListener('mouseup', () => {
+                isDragging = false;
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                if (!isDragging || !mesh) return;
+                const deltaX = e.clientX - previousMousePosition.x;
+                const deltaY = e.clientY - previousMousePosition.y;
+                mesh.rotation.y += deltaX * 0.01;
+                mesh.rotation.x += deltaY * 0.01;
+                previousMousePosition = { x: e.clientX, y: e.clientY };
+            });
+
+            domElem.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) {
+                    isDragging = true;
+                    previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+                }
+            }, { passive: true });
+
+            domElem.addEventListener('touchend', () => {
+                isDragging = false;
+            });
+
+            domElem.addEventListener('touchmove', (e) => {
+                if (!isDragging || !mesh || e.touches.length !== 1) return;
+                const deltaX = e.touches[0].clientX - previousMousePosition.x;
+                const deltaY = e.touches[0].clientY - previousMousePosition.y;
+                mesh.rotation.y += deltaX * 0.012;
+                mesh.rotation.x += deltaY * 0.012;
+                previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+            }, { passive: true });
+
+            // Адаптивность при изменении размера окна
+            window.addEventListener('resize', () => {
+                if (!container) return;
+                const newWidth = container.clientWidth;
+                const newHeight = container.clientHeight;
+                camera.aspect = newWidth / newHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(newWidth, newHeight);
+            });
+
+            animateThreeJS();
+        }
+
+        function createShape(type) {
+            if (mesh) {
+                scene.remove(mesh);
+            }
+
+            let geometry;
+            if (type === 'torus') {
+                geometry = new THREE.TorusKnotGeometry(0.95, 0.3, 100, 16);
+            } else if (type === 'octahedron') {
+                geometry = new THREE.OctahedronGeometry(1.35, 0);
+            } else {
+                geometry = new THREE.IcosahedronGeometry(1.3, 0);
+            }
+
+            const material = new THREE.MeshStandardMaterial({
+                color: 0xeff6ff,
+                roughness: 0.35,
+                metalness: 0.1,
+                flatShading: true,
+                visible: !isWireframeOnly
+            });
+
+            mesh = new THREE.Mesh(geometry, material);
+
+            const wireGeo = new THREE.EdgesGeometry(geometry);
+            const wireMat = new THREE.LineBasicMaterial({ color: 0x2563eb });
+            wireframeMesh = new THREE.LineSegments(wireGeo, wireMat);
+            mesh.add(wireframeMesh);
+
+            scene.add(mesh);
+        }
+
+        function animateThreeJS() {
+            requestAnimationFrame(animateThreeJS);
+            if (mesh && !isDragging) {
+                mesh.rotation.y += 0.004;
+                mesh.rotation.x += 0.002;
+            }
+            if (renderer && scene && camera) {
+                renderer.render(scene, camera);
+            }
+        }
+
+        // Переключение фигур
+        document.querySelectorAll('.shape-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.shape-btn').forEach(b => {
+                    b.classList.remove('bg-gray-900', 'text-white');
+                    b.classList.add('bg-gray-100', 'text-gray-600');
+                });
+                btn.classList.remove('bg-gray-100', 'text-gray-600');
+                btn.classList.add('bg-gray-900', 'text-white');
+                createShape(btn.dataset.shape);
+            });
+        });
+
+        // Переключение режима каркаса
+        document.getElementById('toggle-wireframe').addEventListener('click', () => {
+            isWireframeOnly = !isWireframeOnly;
+            if (mesh && mesh.material) {
+                mesh.material.visible = !isWireframeOnly;
+            }
+        });
+
+        // --- 5. Мобильное меню и форма обратной связи ---
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const status = document.getElementById('form-status');
+            status.classList.remove('hidden');
+            e.target.reset();
+            setTimeout(() => {
+                status.classList.add('hidden');
+            }, 4500);
+        });
+
+        // Инициализация при загрузке страницы
+        window.onload = function () {
+            renderProjects('all');
+            renderChallenge();
+            initThreeJS();
+        };
+    </script>
+</body>
+</html>
